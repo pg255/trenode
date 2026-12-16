@@ -20,8 +20,8 @@ When changing a site on client, it sends the edited page to trenode server.
 - `//italic//` – *italic*
 - `__underlined__` – __underlined__
 - `~~strike through~~` – ~~strike through~~
-- ``code`` – `code`
-- `==marked==` – <mark>mared</mark>
+- `` `code` `` – `code`
+- `==marked==` – <mark>marked</mark>
 - `[https://trenode.prog255.dev](trenode)` – link
-- `[[page link]]` – link to a trenode page
+- `[[page link]]` – link to a **trenode** page
 - `$$\frac{a}{b} = c$$` – latex math
