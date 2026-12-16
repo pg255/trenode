@@ -1,0 +1,50 @@
+{
+	"version": 1,
+	"nodes": [
+		{
+			"content": "# Example",
+			"children": [
+				{
+					"content": "==Hello== **world**!"
+				},
+				{
+					"content": "*Cool* `code`!"
+				},
+				{
+					"content": "__yes__ ~~no~~"
+				},
+				{
+					"content": "[[page]]"
+				}
+			]
+		},
+		{
+			"content": "# header1",
+			"children": [
+				{
+					"content": "## header2",
+					"children": [
+						{
+							"content": "### header3",
+							"children": [
+								{
+									"content": "#### header4",
+									"children": [
+										{
+											"content": "##### header5",
+											"children": [
+												{
+													"content": "###### header6",
+												}
+											]
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	]
+}

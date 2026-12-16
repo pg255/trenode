@@ -59,8 +59,7 @@ function createTabs() {
 		tabElemenets.set(id, { tab, name });
 	}
 
-	tabContainer.replaceChildren();
-	tabContainer.append(frag);
+	tabContainer.replaceChildren(frag);
 }
 
 addEventListener('storage', (e) => { if (e.key === 'tabs') loadTabs(); });
