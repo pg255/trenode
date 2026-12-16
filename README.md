@@ -24,4 +24,4 @@ When changing a site on client, it sends the edited page to trenode server.
 - `==marked==` – <mark>marked</mark>
 - `[https://trenode.prog255.dev](trenode)` – link
 - `[[page link]]` – link to a **trenode** page
-- `$$\frac{a}{b} = \sqrt{c}$$` – `$\frac{a}{b} = \sqrt{c}$`
+- `$$\frac{a}{b} = \sqrt{c}$$` – $\frac{a}{b} = \sqrt{c}$
