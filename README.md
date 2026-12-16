@@ -13,3 +13,15 @@ There is a root page with path `/`. Every other page is under the root page. In 
 On the disk, every page has its own folder named after itself, which includes the page content as plaintext in a file called `pagename.trenode` and other pages as other folders.
 
 When changing a site on client, it sends the edited page to trenode server.
+
+## Custom markdown
+
+- `**text**` – **bold**
+- `//italic//` – *italic*
+- `__underlined__` – __underlined__
+- `~~strike through~~` – ~~strike through~~
+- ``code`` – `code`
+- `==marked==` – <mark>mared</mark>
+- `[https://trenode.prog255.dev](trenode)` – link
+- `[[page link]]` – link to a trenode page
+- `$$\frac{a}{b} = c$$` – latex math
