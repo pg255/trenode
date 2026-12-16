@@ -27,35 +27,28 @@
 		<link rel="stylesheet" href="/site255/base/0.css">
 		<link rel="stylesheet" href="/site255/site/0.css">
 		<link rel="stylesheet" href="trenode.css">
+
+		<script src="tabs.js" defer></script>
 	</head>
 	<body>
 		<div id="toolbar">
 			<div>
-				<a onclick="copy_as_markdown()"><img src="/images/icons/md.svg"></a>
-				<a onclick="copy_as_txt()"><img src="/images/icons/txt.svg"></a>
-				<a onclick="copy_as_url()"><img src="/images/icons/url.svg"></a>
+				<a onclick="download_json()"><img draggable="false" src="/images/icons/json.svg"></a>
+				<a onclick="download_html()"><img draggable="false" src="/images/icons/html.svg"></a>
+				<a onclick="download_md()"><img draggable="false" src="/images/icons/md.svg"></a>
+				<a onclick="share()"><img draggable="false" src="/images/icons/share.svg"></a>
 			</div>
 			<div>
-				<a onclick="settings();"><img src="/images/icons/settings.svg"></a>
-				<a href="https://prog255.dev/support/"><img src="/images/icons/heart.svg"></a>
+				<a onclick="settings()"><img draggable="false" src="/images/icons/settings.svg"></a>
+				<a onclick="keyboard_settings()"><img draggable="false" src="/images/icons/keyboard.svg"></a>
+				<a href="https://prog255.dev/support/"><img draggable="false" src="/images/icons/heart.svg"></a>
 			</div>
 		</div>
-		<div id="tabs">
-			<div class="tab"><span class="number">1</span><span class="name" tab_id="1"></span></div>
-			<div class="tab"><span class="number">2</span><span class="name" tab_id="2"></span></div>
-			<div class="tab"><span class="number">3</span><span class="name" tab_id="3"></span></div>
-			<div class="tab"><span class="number">4</span><span class="name" tab_id="4"></span></div>
-			<div class="tab"><span class="number">5</span><span class="name" tab_id="5"></span></div>
-			<div class="tab"><span class="number">6</span><span class="name" tab_id="6"></span></div>
-			<div class="tab"><span class="number">7</span><span class="name" tab_id="7"></span></div>
-			<div class="tab"><span class="number">8</span><span class="name" tab_id="8"></span></div>
-			<div class="tab"><span class="number">9</span><span class="name" tab_id="9"></span></div>
-			<div class="tab"><span class="number">0</span><span class="name" tab_id="0"></span></div>
-		</div>
+		<div id="tabs"></div>
 		<div id="content">
 			<div id="path"><span class="slash" aria-hidden="true">/</span><span class="pagename">projects</span><span class="slash" aria-hidden="true">/</span><span class="pagename">trenode</span><span class="slash" aria-hidden="true">/</span><span class="pagename">example</span></div>
 			<div id="node-area">
-				<h1 id="pagetitle">example</h1>
+				<input id="pagetitle" type="text" value="example">
 				<div id="nodes">
 					<div class="node-container">
 						<div class="node">

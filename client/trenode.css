@@ -17,6 +17,8 @@ body {
 }
 
 #toolbar {
+	user-select: none;
+
 	--size: 70px;
 	grid-area: toolbar;
 	display: flex;
@@ -27,6 +29,7 @@ body {
 	gap: 4px;
 	border-right: 1px solid var(--separator-line);
 
+	overflow: hidden;
 	background-color: var(--surface);
 
 	img {
@@ -43,13 +46,16 @@ body {
 }
 
 #tabs {
+	user-select: none;
+
 	grid-area: tabs;
 	display: flex;
+
+	height: 36px;
 
 	background-color: var(--surface);
 
 	--line: color-mix(in srgb, var(--accent) 30%, transparent);
-	column-rule: 1px solid var(--separator-line);
 	border-bottom: 1px solid var(--separator-line);
 
 	.tab {
@@ -63,6 +69,8 @@ body {
 		font-size: 16px;
 		cursor: pointer;
 		transition: background-color var(--duration);
+
+		border-right: 1px solid var(--separator-line);
 
 		.number {
 			flex: none;
@@ -78,16 +86,18 @@ body {
 			white-space: nowrap;
 		}
 
-		&.active {
+		&:hover {
 			background-color: var(--surface-2);
 		}
-		&:hover {
+		&.active {
 			background-color: var(--surface-3);
 		}
 	}
 }
 
 #content {
+	user-select: none;
+
 	display: flex;
 	flex-direction: column;
 	align-items: center;
@@ -112,6 +122,8 @@ body {
 			border-radius: 3px;
 			cursor: pointer;
 
+			transition: background-color var(--duration);
+
 			&:hover {
 				background-color: var(--surface);
 			}
@@ -119,15 +131,24 @@ body {
 	}
 
 	#node-area {
+		display: flex;
+		flex-direction: column;
+
+		width: min(100%, 1000px);
+		padding: 0 25px;
+
 		#pagetitle {
 			color: var(--fg-2);
 			font-size: 2.5em;
 			margin-bottom: 40px;
+			border: none;
+			outline: none;
+			background-color: transparent;
+			font-weight: 600;
 		}
 
-		width: min(100%, 1000px);
-
 		#nodes {
+			margin-left: 15px;
 			.node-container {
 				.node {
 					display: flex;
