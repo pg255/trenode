@@ -25,3 +25,4 @@ When changing a site on client, it sends the edited page to trenode server.
 - `[https://trenode.prog255.dev](trenode)` – link
 - `[[page link]]` – link to a **trenode** page
 - `$$\frac{a}{b} = \sqrt{c}$$` – $\frac{a}{b} = \sqrt{c}$
+- Any character with `\` before it will be a normal character, so it can be used to escape markdown

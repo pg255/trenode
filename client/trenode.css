@@ -184,7 +184,18 @@ body {
 							color: var(--fg);
 						}
 					}
-					.node-content {
+					textarea {
+						all: unset;
+						box-sizing: border-box;
+						display: block;
+						width: 100%;
+						white-space: pre-wrap;
+						overflow-wrap: anywhere;
+						overflow: hidden;
+						resize: none;
+						font: inherit;
+						color: inherit;
+						line-height: inherit;
 					}
 				}
 				.children-container {
@@ -216,5 +227,12 @@ body {
 				}
 			}
 		}
+	}
+}
+
+.node-content {
+	.pagelink {
+		background-color: var(--link-surface);
+		font-weight: 600;
 	}
 }

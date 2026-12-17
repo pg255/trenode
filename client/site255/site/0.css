@@ -30,6 +30,7 @@
 		--info-fg: var(--bg);
 
 		--link: #80c0f0;
+		--link-surface: color-mix(in oklab, var(--bg) 75%, var(--link));
 		--link-focus: color-mix(in oklab, var(--fg) 50%, var(--link));
 		--link-active: var(--fg);
 		--link-visited: color-mix(in oklab, var(--bg) 35%, var(--link));
