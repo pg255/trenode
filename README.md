@@ -1,28 +1,73 @@
 # trenode
 
-Trenode is a node-taking app inspired by [logseq](https://logseq.com).
+Trenode is a note-taking app inspired by [logseq](https://logseq.com).
 
 Check it out at [trenode.prog255.dev](https://trenode.prog255.dev) (coming soon)!
 
-## Idea
+# Guide
 
-A page is made of a tree of nodes. While a node is focused, you can edit it as markdown, otherwise it will be rendered.
+## Pages and nodes
 
-There is a root page with path `/`. Every other page is under the root page. In a page you can reference its children with `[[mypage]]`.
+In Trenode, everything is organized into pages and nodes.
 
-On the disk, every page has its own folder named after itself, which includes the page content as plaintext in a file called `pagename.trenode` and other pages as other folders.
+Every page has a path (e.g. `/page1/page2`). Every page is a child of another page or child of the root page. The root page is `/`. 
 
-When changing a site on client, it sends the edited page to trenode server.
+To create a page, check [pagelinks](#pagelink).
 
-## Custom markdown
+To delete a page, you need to delete every node the page has.
 
-- `**text**` – **bold**
-- `//italic//` – *italic*
-- `__underlined__` – __underlined__
-- `~~strike through~~` – ~~strike through~~
-- `` `code` `` – `code`
-- `==marked==` – <mark>marked</mark>
-- `[https://trenode.prog255.dev](trenode)` – link
-- `[[page link]]` – link to a **trenode** page
-- `$$\frac{a}{b} = \sqrt{c}$$` – $\frac{a}{b} = \sqrt{c}$
-- Any character with `\` before it will be a normal character, so it can be used to escape markdown
+Here is how a Trenode page strucure can look like:
+```
+/                         (root page)
+/mypage                   (child of root page)
+/mypage/otherpage         (child of mypage)
+/mypage/otherotherpage    (child of mypage)
+/anotherpage              (child of root page)
+/anotherpage/otherpage    (child of anotherpage)
+```
+
+Every page is made out of a tree of nodes. Every page has list of nodes, which can have child nodes.
+```
+mypage
+
+-this is a node
+-this is a node too
+-another node
+	- child of "another node"
+	- another child of "another node"
+		- child of two nodes
+```
+
+## Node formatting
+
+Trenode supports following formatting:
+
+- `# ` to `####### ` – headers with size h1 to h6
+- `[[pagelink]]` – link to a page
+
+## Pagelink
+
+Pagelink is a link to a page. To create a page, you need to create a link for the page and open the page.
+
+Pagelink can include a relative path or absolute path to a page.
+
+```
+[[mypage]]            (link to mypage, which is child of the page you are currently on)
+[[mypage/otherpage]]  (link to otherpage, which is child of mypage, which is child of the page you are on)
+[[/]]                 (link to the root page)
+```
+
+## Trenode folder
+
+Every page has its own separate folder and file on the actual filesystem. So if you have pages `/`, `/mypage`, `/mypage/otherpage`, `/mypage/otherotherpage`, it is stored on the filesystem followingly.
+
+```
+trenode_folder/    (by default it is ~/.local/share/trenode/)
+	mypage/
+		otherpage/
+			otherpage.json
+		otherotherpage/
+			otherotherpage.json
+		mypage.json
+	root.json
+```
