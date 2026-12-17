@@ -1,6 +1,10 @@
 const version = 1;
 var content = JSON.parse('{"version":1,"nodes":[{"content":"# Example","children":[{"content":"[[page]]"}]},{"content":"# header1","children":[{"content":"## header2","children":[{"content":"### header3","children":[{"content":"#### header4","children":[{"content":"##### header5","children":[{"content":"###### header6"}]}]}]}]}]}]}');
 
+var pages = {};
+
+var nodeidCounter;
+
 function createNodes() {
 	if (content.version != version) return alert(`Invalid version!\ntrenode version: ${version}\nfile version: ${content.version}`);
 
@@ -8,6 +12,7 @@ function createNodes() {
 
 	const frag = document.createDocumentFragment();
 
+	nodeidCounter = 0;
 	for (let node of content.nodes) {
 		frag.append(createNodeElement(node));
 	}
@@ -16,11 +21,15 @@ function createNodes() {
 }
 
 function createNodeElement(node) {
+	nodeidCounter++;
 	const nodeContainer = document.createElement('div');
 	nodeContainer.classList = 'node-container';
 
 	const nodeElement = document.createElement('div');
 	nodeElement.classList = 'node';
+	nodeElement.addEventListener('click', () => {
+
+	});
 
 	const dot = document.createElement('div');
 	dot.classList = 'dot';
@@ -123,3 +132,5 @@ function parseLine(line) {
 
 	return frag;
 }
+
+createNodes();

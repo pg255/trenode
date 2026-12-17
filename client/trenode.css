@@ -155,6 +155,8 @@ body {
 					align-items: stretch;
 					flex-direction: row;
 					gap: 8px;
+					cursor: text;
+					width: 100%;
 
 					.dot {
 						flex: none;
@@ -220,6 +222,7 @@ body {
 						display: flex;
 						flex-direction: column;
 						gap: var(--node-gap);
+						width: 100%;
 						> :first-child {
 							margin-top: var(--node-gap);
 						}
