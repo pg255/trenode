@@ -1,38 +1,54 @@
-# plan
-
-## Tree
+# Tree
 
 Tree is a collection of pages. Every tree has a root. In future you might be able to mount other trees to your tree, but there should always be only one tree per person.
 
-## Page structure
+# Page structure
 
 `nodeid` is a list of indexes. For example, `[3, 6, 2]` or `"3,6,2"` is the second children of the sixth children of the thrid node on the page. `nodeid` can be changed every time the user creates, deletes or moves a node.
 
-A page includes the following (written in json)
-- `pageVersion` – the version of the page (in case the page structure will ever change)
-- `selectionStart` – nodeid of the first selected node in selection or the nodeid of focused node. If there aren't any nodes selected or focused, the value will be false.
-- `selectionEnd` – the nodeid of the last selected node or the nodeid of the focused node. If there aren't ant nodes selected or focused, the value will be `false`.
-- `caretStart` – the start of selection in focused node. If no nodes are focused, the value of this will be `false`.
-- `caretEnd` – the end of selection in focused node. If no nodes are focused, the value of this will be `false`.
-- `scrolledNode` – the nodeid of the node at the top of screen. If the title is located at the top of screen, the value will be `"title"`. If the path is at the top of screen, the value will be `"path"`.
-- `scrolledNodeOffset` – fraction of how much of `scrolledNode` is already above the screen.
-- `nodes` – list of nodes 
-	- for every node..
-		- `content` – content of the node (string)
-		- `closed` – boolean, whether the node is closed
-		- `children` – list of children nodes
-			- more nodes..
+```jsonc
+{
+	"pageVersion": 1,
 
-## Memory
+	"scroll": {
+		"scrolledElement": [1, 2, 3], // the nodeid of the element at the top of screen OR "title" or "path"
+		"scrollOffset": 0.25 // fraction of how much of the scrolledElement is already above the screen
+	},
+	
+	// if a node is focused
+	"mode": {
+		"mode": "focus",
+		"node": [1, 3, 2], // the focused node
+		"start": 3, // caret start
+		"end": 4 // caret end
+	},
 
-First version of Trenode will use Web Storage API to store the tree. Later I hope to add support for actual json files and web server.
+	// if nodes are selected
+	"mode": {
+		"mode": "selection",
+		"node": [1, 3, 2], // the parent node of selected nodes
+		"start": 2, // selection start index
+		"end": 4 // selection end index
+	},
 
-`memory.js` needs to have these three functions:
-- `getPage(pagepath)` – returns the page content
-- `savePage(pagepath, content)` – saves the page
-- `list(pagepath)` – lists all children of that page
+	// if nothing is focused or selected
+	"mode": {
+		"mode": "none"
+	},
 
-## Markdown
+	"children": [
+		{
+			"content": "# this is a cool node", // node content
+			"closed": false, // if closed == true the children are hidden
+			"children": [
+				// child nodes
+			]
+		}
+	]
+}
+```
+
+# `format.js`
 
 First version of Trenode will only support following formatting.
 
@@ -57,7 +73,18 @@ In future, I plan to build a more advanced parser, which will support these:
 	- This can be used to escape markdown, for example `\[[abcdef]]` is not a link, because one of the link characters is preceeded with backslash, turning it into a normal character
 	- To actually type a backslash, use `\\`
 
-## Page editing
+# `memory.js`
+
+First version of Trenode will use Web Storage API to store the tree. Later I hope to add support for actual json files and web server.
+
+`memory.js` needs to have these three functions:
+- `getPage(pagepath)` – returns the content of a page
+- `savePage(pagepath, content)` – saves the page. If the page does not exist, it creates it. If the content is empty string or the only node on the page is empty, the page will also get deleted.
+- `list(pagepath)` – lists all children of that page
+
+To rename or move a page, you need to delete the old one and create a new one.
+
+# `page.js`
 
 Every time a user creates, deletes or moves a node, the whole page gets rerendered and new ids are assigned.
 
@@ -65,18 +92,41 @@ Every time a user changes anything or switches pages, the page will be saved to 
 
 There are different actions, which change the content. Action will later be used to build a undo tree.
 
-- `setNode(node, content, caretStart, caretEnd` – sets the content of a node. If that node is currently focused, it will set the position of the caret to caretStart and caretEnd. If no caretStart and caretEnd has been given, it will keep the previous caretPosition.
-- `saveNode(node, content)` – saves a new content of a node. Used when the user changes the node content theirself.
-- `deleteNode(node)` – deletes a node.
-- `createNode(parent, index)` – creates a child to the parent, at given index.
-- `moveNodes(start, end, desinationParent, destinationIndex)` – moves nodes from one place to another.
-- `setSelection(start, start)` – saves and changes the selected nodes
-- `setFocus(node)` – sets the focus to a specific node.
-- `setCaret(caretStart, caretEnd)` – saves and changes the selection inside the node.
-- `saveCaret(caretStart, caretEnd)` – saves the selection inside the node. Will be called if the user changes the selection theirselves.
-- `noFocus()` – unfocuses a node or unselects nodes. 
-- `setScroll()` – saves and changes the scroll position
-- `saveScroll()` – saves the scroll position, used when the user scrolls the page theirselves.
+## Actions
+
+### Node content
+- `setNode(nodeId, content)`
+- `saveNode(nodeId, content)`
+- `getNode(nodeId)`
+
+### Close State
+- `setCloseState(nodeId, state)`
+- `getCloseState(nodeId)`
+
+### Node management
+- `createNode(parentId, index, node)`
+- `createNodes(parentId, index, nodes)`
+- `deleteNode(nodeId)`
+- `deleteNodes(parentId, start, finish)`
+- `moveNode(orgin, destinationParent, destinationIndex)`
+- `moveNodes(orginParent, orginStart, orginFinish, destinationParent, destinationIndex)`
+
+### Mode
+- `setMode(mode)`
+- `setFocus(node, caretStart, caretFinish)`
+- `setSelection(parent, start, finish)`
+- `setNone()`
+- `getMode()`
+
+### Scroll
+- `setScroll(element, offset)`
+- `saveScroll(element, offset)`
+- `getScroll(element, offset)`
+
+### Pages
+- `openPage(pagepath)`
+- `movePage(orginpath, destinationpath)`
+- `deletepage(pagepath)`
 
 ## Tabs
 

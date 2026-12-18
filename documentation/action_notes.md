@@ -1,0 +1,38 @@
+- `setNode(content, node ?? focusedNode, caretStart ?? currentCaretStart, caretEnd ?? currentCaretEnd` – sets the content of a node. If that node is currently focused, it will set the position of the caret to caretStart and caretEnd. If no caretStart and caretEnd has been given, it will keep the previous caretPosition.
+	- if `node == focusedNode`
+		- changes the textarea content to content and selection to caretStart and caretEnd.
+	- else
+		- parses the content
+		- changes node content
+	- saves new content
+- `saveNode(content, node ?? currentNode)` – saves a new content of a node. Used when the user changes the node content theirself.
+	- saves new content
+- `deleteNodes(start, end)` – deletes nodes.
+	- finds the parent node nodeid
+	- finds start and end node indexes
+	- if `start == selectionStart && end = selectionend`
+		- `nofocus()`
+	- if `start == `
+	- deletes these nodes from memory
+	- if selectionStart got deleted
+		- find the first existing node 
+	- rerenders the page
+- `createNode(parent, index)` – creates a child to the parent, at given index.
+	- creates the node
+	- rerenders the page
+- `moveNodes(start, end, desinationParent, destinationIndex)` – moves nodes from one place to another.
+	- finds the parent node of start and end
+	- finds the indexes of start and end node
+	- copies the nodes to destinationParent's destinationIndex
+	- deleted the original nodes
+- `setSelection(start, start)` – saves and changes the selected nodes
+- `setFocus(node)` – sets the focus to a specific node.
+- `setCaret(caretStart, caretEnd)` – saves and changes the selection inside the node.
+- `saveCaret(caretStart, caretEnd)` – saves the selection inside the node. Will be called if the user changes the selection theirselves.
+- `noFocus()` – unfocuses a node or unselects nodes. 
+- `setScroll(element, offset)` – saves and changes the scroll position.
+- `saveScroll(element, offset)` – saves the scroll position, used when the user scrolls the page theirselves.
+- `deletePage(pagepath)` – deletes a page
+- `movePage(from, to)` – deletes the old page and creates a new one.
+- `openPage(pagepath)` – opens a page.
+
