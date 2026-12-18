@@ -71,3 +71,7 @@ treename/    (located in ~/.local/share/trenode/tree/)
 		mypage.json
 	root.json
 ```
+
+# Documentation
+
+Check [documentation/documentation.md](documentation/documentation.md)
