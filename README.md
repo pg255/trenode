@@ -2,13 +2,13 @@
 
 Trenode is a note-taking app inspired by [logseq](https://logseq.com).
 
-Check it out at [trenode.prog255.dev](https://trenode.prog255.dev) (coming soon)!
+It is made with Electron.
 
 # Guide
 
 ## Pages and nodes
 
-In Trenode, everything is organized into pages and nodes.
+In Trenode, everything is organized into pages and notes.
 
 Every page has a path (e.g. `/page1/page2`). Every page is a child of another page or child of the root page. The root page is `/`. 
 
@@ -62,8 +62,8 @@ Pagelink can include a relative path or absolute path to a page.
 Every page has its own separate folder and file on the actual filesystem. So if you have pages `/`, `/mypage`, `/mypage/otherpage`, `/mypage/otherotherpage`, it is stored on the filesystem followingly.
 
 ```
-trenode_folder/    (by default it is ~/.local/share/trenode/)
-	mypage/
+treename/    (located in ~/.local/share/trenode/tree/)
+	root/
 		otherpage/
 			otherpage.json
 		otherotherpage/

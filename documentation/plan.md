@@ -1,12 +1,20 @@
 # plan
 
-## Actions
+Trenode is an Electron application.
 
-- `createempty <parent> <index>` – Creates an empty node
-- `create nodes<parent, >` – Creates a node with content (for example on paste)
-- `delete <node>` – Deletes a node
-- `change <node> <to>` – Changes the content of a node
-- `order <node> <index>` – Moves a node without changing its parent
-- `move <node> <parent> <index>` – Moves a node under another parent
-- `focus <node>` – Focuses a node
-- ``
+The whole state of a page is kept in page files. (including focused block, scroll level, selected text)
+
+## Data
+
+A page file includes the following
+
+- Page version
+- Focused node
+- Scrolled node (the topmost node on the screen)
+- Scrolled node offset (fraction of how much of that node is already scrolled past)
+- Nodes
+	- example_node
+		- content (string)
+		- closed (bool, is the node closed)
+		- children
+			- nodes...
