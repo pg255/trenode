@@ -1,6 +1,6 @@
 # trenode
 
-Trenode is a note-taking app inspired by [logseq](https://logseq.com).
+Trenode is a note-taking app inspired by [Logseq](https://logseq.com).
 
 It is made with Electron.
 
@@ -10,13 +10,13 @@ It is made with Electron.
 
 In Trenode, everything is organized into pages and notes.
 
-Every page has a path (e.g. `/page1/page2`). Every page is a child of another page or child of the root page. The root page is `/`. 
+Every page has a path (e.g. `/page1/page2`). Every page is a a child of another page or a child of the root page. The root page is `/`. 
 
 To create a page, check [pagelinks](#pagelink).
 
 To delete a page, you need to delete every node the page has.
 
-Here is how a Trenode page strucure can look like:
+Here is how a Trenode page structure can look:
 ```
 /                         (root page)
 /mypage                   (child of root page)
@@ -26,7 +26,7 @@ Here is how a Trenode page strucure can look like:
 /anotherpage/otherpage    (child of anotherpage)
 ```
 
-Every page is made out of a tree of nodes. Every page has list of nodes, which can have child nodes.
+Every page is made out of a tree of nodes. Every page has a list of nodes, which can have child nodes.
 ```
 mypage
 
@@ -40,7 +40,7 @@ mypage
 
 ## Node formatting
 
-Trenode supports following formatting:
+Trenode supports the following formatting:
 
 - `# ` to `####### ` – headers with size h1 to h6
 - `[[pagelink]]` – link to a page
@@ -59,7 +59,7 @@ Pagelink can include a relative path or absolute path to a page.
 
 ## Trenode folder
 
-Every page has its own separate folder and file on the actual filesystem. So if you have pages `/`, `/mypage`, `/mypage/otherpage`, `/mypage/otherotherpage`, it is stored on the filesystem followingly.
+Every page has its own separate folder and file on the actual filesystem. So if you have pages `/`, `/mypage`, `/mypage/otherpage`, `/mypage/otherotherpage`, it is stored on the filesystem as follows.
 
 ```
 treename/    (located in ~/.local/share/trenode/tree/)

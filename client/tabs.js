@@ -5,12 +5,12 @@ const tabElemenets = new Map();
 const tabContainer = document.getElementById('tabs');
 
 function calculateTabAmount() {
-	old_amount = tabAmount;
+	let old_amount = tabAmount;
 	tabAmount = Math.max(Math.floor(window.innerWidth / 100), 1);
 	return old_amount != tabAmount;
 }
 
-function loadTabs() {
+export function loadTabs() {
 	const raw = localStorage.getItem('tabs');
 	tabs = new Map(raw ? JSON.parse(raw) : [
 		['1', { pagename: 'root', path: '/' }],
@@ -65,13 +65,13 @@ function createTabs() {
 addEventListener('storage', (e) => { if (e.key === 'tabs') loadTabs(); });
 window.addEventListener("resize", () => { if (calculateTabAmount()) createTabs(); });
 
-function changeTab(id, path, pagename) {
+export function changeTab(id, path, pagename) {
 	tabs.set(id, { pagename, path });
 	tabElemenets.get(id).name.textContent = pagename;
 	localStorage.setItem('tabs', JSON.stringify([...tabs]));
 }
 
-function openTab(id) {
+export function openTab(id) {
 	activeTab = id;
 	createTabs();
 }
