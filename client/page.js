@@ -1,62 +1,62 @@
-const version = 1;
-var content = JSON.parse('{"version":1,"nodes":[{"content":"# Example","children":[{"content":"[[page]]"}]},{"content":"# header1","children":[{"content":"## header2","children":[{"content":"### header3","children":[{"content":"#### header4","children":[{"content":"##### header5","children":[{"content":"###### header6"}]}]}]}]}]}]}');
+import { parseNodeContent } from './format.js';
+import { currentPage } from './memory.js';
 
-function createNodes() {
-	if (content.version != version) return alert(`Invalid version!\ntrenode version: ${version}\nfile version: ${content.version}`);
+import { pageFormatVersion } from './constants.js';
+import { NodeId } from './model.js';
+import { popup } from './popup.js';
 
-	const nodesContainer = document.getElementById('nodes');
+const nodesContainer = document.getElementById('nodes');
+
+export function render() {
+	if (currentPage.version != pageFormatVersion) return popup('Invalid version', `trenode page version: ${pageFormatVersion}\nsaved page version: ${currentPage.version}`);
 
 	const frag = document.createDocumentFragment();
 
-	for (let node of content.nodes) {
-		frag.append(createNodeElement(node));
+	for (let i in currentPage.nodes) {
+		frag.append(createNodeElement(currentPage.nodes[i], new NodeId([i])));
 	}
 
 	nodesContainer.replaceChildren(frag);
 }
 
-function createNodeElement(node) {
-	nodeidCounter++;
-	const nodeContainer = document.createElement('div');
-	nodeContainer.classList = 'node-container';
+function createNodeElement(node, nodeId) {
+	const nodeContainerElement = document.createElement('div');
+	nodeContainerElement.classList = 'node-container';
+	nodeContainerElement.setAttribute('nodeid', nodeId.string);
 
 	const nodeElement = document.createElement('div');
 	nodeElement.classList = 'node';
 	nodeElement.addEventListener('click', () => {
-
 	});
 
-	const dot = document.createElement('div');
-	dot.classList = 'dot';
-	nodeElement.append(dot);
+	const dotElement = document.createElement('div');
+	dotElement.classList = 'dot';
+	nodeElement.append(dotElement);
 
-	const nodeContent = document.createElement('div');
-	nodeContent.classList = 'node-content';
-	nodeContent.append(parseMd(node.content));
-	nodeElement.append(nodeContent);
+	const contentElement = document.createElement('div');
+	contentElement.classList = 'content';
+	contentElement.append(parseNodeContent(node.content));
+	nodeElement.append(contentElement);
 
-	nodeContainer.append(nodeElement);
+	nodeContainerElement.append(nodeElement);
 
-	if (node.children) {
-		const childrenContainer = document.createElement('div');
-		childrenContainer.classList = 'children-container';
+	if (node.nodes) {
+		const childrenContainerElement = document.createElement('div');
+		childrenContainerElement.classList = 'children-container';
 
-		const childrenLine = document.createElement('div');
-		childrenLine.classList = 'children-line';
-		childrenContainer.append(childrenLine);
+		const lineElement = document.createElement('div');
+		lineElement.classList = 'line';
+		childrenContainerElement.append(lineElement);
 
-		const children = document.createElement('div');
-		children.classList = 'children';
-		for (let child of node.children) {
-			children.append(createNodeElement(child));
+		const childrenElement = document.createElement('div');
+		childrenElement.classList = 'children';
+		for (let child in node.nodes) {
+			childrenElement.append(createNodeElement(node.nodes[child], nodeId.add(child)));
 		}
-		childrenContainer.append(children);
+		childrenContainerElement.append(childrenElement);
 
-		nodeContainer.append(childrenContainer);
+		nodeContainerElement.append(childrenContainerElement);
 	}
 
-	return nodeContainer;
+	return nodeContainerElement;
 }
-
-
-createNodes();

@@ -1,4 +1,4 @@
-function parseMd(md) {
+export function parseNodeContent(md) {
 	let lines = md.split("\n");
 
 	const frag = document.createDocumentFragment();
@@ -7,7 +7,7 @@ function parseMd(md) {
 		const headersize = (line.match(/^#{1,6} /) ?? [""])[0].length;
 
 		const el = document.createElement(headersize == 0 ? "div" : `h${headersize - 1}`);
-		el.append(parseLine(line.slice(headersize)));
+		el.append(parseNodeContentLine(line.slice(headersize)));
 		frag.append(el);
 	}
 
@@ -16,7 +16,7 @@ function parseMd(md) {
 
 const pageNameCheck = /^[\p{L}\p{M}\p{N}_ -]+$/u;
 
-function parseLine(line) {
+function parseNodeContentLine(line) {
 	const frag = document.createDocumentFragment();
 	let text = "";
 
@@ -54,7 +54,7 @@ function parseLine(line) {
 					frag.append(`[[${text}]]`);
 				}
 				text = "";
-				stared = false;
+				started = false;
 				continue;
 			}
 		}
