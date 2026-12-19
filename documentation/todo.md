@@ -1,0 +1,4 @@
+# todo
+
+- focus
+- selection

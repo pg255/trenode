@@ -1,24 +1,32 @@
+# `PageId`
+
+`PageId` is path to the page from root node. It can be in list form (`[ "mypage", "subpage" ]`) or string form (`"/mypage/subpage"`)
+
+# `NodeId`
+
+`NodeId` is path to a node. It can be in list form (`[ 1, 2 ]`) or string form (`"1.2"`). For example, NodeId `"1.2.2"` or `[ 1, 2, 2 ]` refences the second child of second child of the first node on the page.
+
+NodeId can change every time nodes are created, moved or deleted.
+
 # Tree
 
 Tree is a collection of pages. Every tree has a root. In future you might be able to mount other trees to your tree, but there should always be only one tree per person.
 
-# Page structure
-
-`nodeid` is a list of indexes. For example, `[3, 6, 2]` or `"3,6,2"` is the second children of the sixth children of the thrid node on the page. `nodeid` can be changed every time the user creates, deletes or moves a node.
+# Page format
 
 ```jsonc
 {
-	"pageVersion": 1,
+	"version": 1,
 
 	"scroll": {
-		"scrolledElement": [1, 2, 3], // the nodeid of the element at the top of screen OR "title" or "path"
-		"scrollOffset": 0.25 // fraction of how much of the scrolledElement is already above the screen
+		"element": [1, 2, 3], // the NodeIdw of the element at the top of screen OR "title" or "path"
+		"offset": 0.25 // fraction of how much of the element is already above the screen
 	},
 	
 	// if a node is focused
 	"mode": {
 		"mode": "focus",
-		"node": [1, 3, 2], // the focused node
+		"node": [1, 3, 2], // the focused node NodeId
 		"start": 3, // caret start
 		"end": 4 // caret end
 	},
@@ -26,7 +34,7 @@ Tree is a collection of pages. Every tree has a root. In future you might be abl
 	// if nodes are selected
 	"mode": {
 		"mode": "selection",
-		"node": [1, 3, 2], // the parent node of selected nodes
+		"node": [1, 3, 2], // NodeId of the parent node of selected nodes
 		"start": 2, // selection start index
 		"end": 4 // selection end index
 	},
@@ -36,11 +44,11 @@ Tree is a collection of pages. Every tree has a root. In future you might be abl
 		"mode": "none"
 	},
 
-	"children": [
+	"nodes": [
 		{
 			"content": "# this is a cool node", // node content
 			"closed": false, // if closed == true the children are hidden
-			"children": [
+			"nodes": [
 				// child nodes
 			]
 		}
@@ -48,7 +56,7 @@ Tree is a collection of pages. Every tree has a root. In future you might be abl
 }
 ```
 
-# `format.js`
+# Node formatting
 
 First version of Trenode will only support following formatting.
 
@@ -77,22 +85,22 @@ In future, I plan to build a more advanced parser, which will support these:
 
 First version of Trenode will use Web Storage API to store the tree. Later I hope to add support for actual json files and web server.
 
-`memory.js` needs to have these three functions:
-- `getPage(pagepath)` – returns the content of a page
-- `savePage(pagepath, content)` – saves the page. If the page does not exist, it creates it. If the content is empty string or the only node on the page is empty, the page will also get deleted.
-- `list(pagepath)` – lists all children of that page
+- `currentPage` – Content of current page
+- `currentPageId` – PageId of current page
+- `loadPage(pageId)` – Loads a page to currentPage and currentPageId
+- `savePage()` – If you are tring to save a page that is empty (meaning the only node it has is empty and it has no children) it will delete the page instead. Otherwise it will save the page. If page does not exist, it gets created. If the page parent does not exist, it gets created.
 
 To rename or move a page, you need to delete the old one and create a new one.
 
 # `page.js`
 
-Every time a user creates, deletes or moves a node, the whole page gets rerendered and new ids are assigned.
+Every time the user creates, deletes, or moves a node, the whole page gets rerendered and new NodeIds can be assigned.
 
-Every time a user changes anything or switches pages, the page will be saved to memory. (the page can be saved at maximum every 300ms, except when switching pages, then the page will be saved instantly)
-
-There are different actions, which change the content. Action will later be used to build a undo tree.
+Every time the user changes nodes, changes mode, or switches page, the page will be saved. The page can be saved at maximum every 300ms, except for switching pages, then the page will be saved instantly).
 
 ## Actions
+
+Actions are used to change anything about pages or trees.
 
 ### Node content
 - `setNode(nodeId, content)`
@@ -124,9 +132,10 @@ There are different actions, which change the content. Action will later be used
 - `getScroll(element, offset)`
 
 ### Pages
-- `openPage(pagepath)`
-- `movePage(orginpath, destinationpath)`
-- `deletepage(pagepath)`
+- `openPage(pageId)`
+- `movePage(orginPageId, destinationPageId)`
+- `renamePage(pageId, name)`
+- `deletepage(pageId)`
 
 ## Tabs
 
