@@ -63,7 +63,7 @@ function createTabs() {
 }
 
 addEventListener('storage', (e) => { if (e.key === 'tabs') loadTabs(); });
-window.addEventListener("resize", () => { if (calculateTabAmount()) createTabs(); });
+window.addEventListener('resize', () => { if (calculateTabAmount()) createTabs(); });
 
 export function changeTab(id, path, pagename) {
 	tabs.set(id, { pagename, path });

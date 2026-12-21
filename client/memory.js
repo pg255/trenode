@@ -13,10 +13,10 @@ function savePageStructure() {
 }
 
 function isCurrentPageEmpty() {
-	return currentPage.nodes.length == 1 && currentPage.nodes[0].content == "" && currentPage.nodes[0].nodes.length == 0 && childPagesOf(currentpage).length > 0;
+	return currentPage.nodes.length == 1 && currentPage.nodes[0].content == '' && currentPage.nodes[0].nodes.length == 0 && childPagesOf(currentpage).length > 0;
 }
 
-function pageExists(pageId) {
+export function pageExists(pageId) {
 	let cur = pageStructure;
 	for (const k of pageId.id) {
 		if (cur == null || !Object.hasOwn(Object(cur), k)) return false;

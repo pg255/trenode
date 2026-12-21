@@ -1,7 +1,7 @@
-const popupContainerElement = document.getElementById("popup-container");
-const titleElement = document.getElementById("popup-title");
-const messageElement = document.getElementById("popup-message");
-const buttonElement = document.getElementById("popup-button");
+const popupContainerElement = document.getElementById('popup-container');
+const titleElement = document.getElementById('popup-title');
+const messageElement = document.getElementById('popup-message');
+const buttonElement = document.getElementById('popup-button');
 
 let popupQueue = [];
 let popupOpen = false;
@@ -30,7 +30,9 @@ export function closePopup() {
 	renderPopup();
 }
 
-export function popup(title = "", message = "", buttonText = "okay", onclick = closePopup) {
+export function popup(title = '', message = '', buttonText = 'okay', onclick = closePopup) {
 	popupQueue.push({ title, message, buttonText, onclick });
 	if (!popupOpen) renderPopup();
 }
+
+export function error(title = '', message = '', buttonText = 'reload', onclick = () => ()
