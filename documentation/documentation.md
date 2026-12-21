@@ -81,26 +81,25 @@ In future, I plan to build a more advanced parser, which will support these:
 	- This can be used to escape markdown, for example `\[[abcdef]]` is not a link, because one of the link characters is preceeded with backslash, turning it into a normal character
 	- To actually type a backslash, use `\\`
 
-# `memory.js`
+## Module purposes
 
-First version of Trenode will use Web Storage API to store the tree. Later I hope to add support for actual json files and web server.
-
-- `currentPage` – Content of current page
-- `currentPageId` – PageId of current page
-- `loadPage(pageId)` – Loads a page to currentPage and currentPageId
-- `savePage()` – If you are tring to save a page that is empty (meaning the only node it has is empty and it has no children) it will delete the page instead. Otherwise it will save the page. If page does not exist, it gets created. If the page parent does not exist, it gets created.
-
-To rename or move a page, you need to delete the old one and create a new one.
-
-# `page.js`
-
-Every time the user creates, deletes, or moves a node, the whole page gets rerendered and new NodeIds can be assigned.
-
-Every time the user changes nodes, changes mode, or switches page, the page will be saved. The page can be saved at maximum every 300ms, except for switching pages, then the page will be saved instantly).
+- `main.js` – loading everything
+- `constants.js` – constants that might be useful anywhere
+- `popup.js` – module for opening popups and error popups
+- `model.js` – includes classes for NodeId and PageId
+- `format.js` – turns markdown into html
+- `page.js` – rendering a page and its mode and scroll
+- `tabs.js` – rendering tabs
+- `memory.js` – saving things
+- `actions.js` – ties all of this together. For example, openPage calls `memory.js` to load the page, `page.js` to render it, and `tabs.js` to change the tab title.
 
 ## Actions
 
 Actions are used to change anything about pages or trees.
+
+### Pages
+- `openPage(pageId)`
+- `savePage()`
 
 ### Node content
 - `setNode(nodeId, content)`
@@ -130,12 +129,6 @@ Actions are used to change anything about pages or trees.
 - `setScroll(element, offset)`
 - `saveScroll(element, offset)`
 - `getScroll(element, offset)`
-
-### Pages
-- `openPage(pageId)`
-- `movePage(orginPageId, destinationPageId)`
-- `renamePage(pageId, name)`
-- `deletepage(pageId)`
 
 ## Tabs
 
