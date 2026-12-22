@@ -30,9 +30,12 @@ export function closePopup() {
 	renderPopup();
 }
 
-export function popup(title = '', message = '', buttonText = 'okay', onclick = closePopup) {
+export function popup(title = '', message = '', buttonText = 'close', onclick = closePopup) {
 	popupQueue.push({ title, message, buttonText, onclick });
 	if (!popupOpen) renderPopup();
 }
 
-export function error(title = '', message = '', buttonText = 'reload', onclick = () => ()
+export function error() {
+	popup(title, message, buttonText, onclick);
+	throw new Error(`error: ${title}\n\n${message}`);
+}

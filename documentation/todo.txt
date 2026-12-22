@@ -1,7 +1,4 @@
-memory.js
-	loadPage(pageId)
-	savePage()
-	savePageNow()
+test memory.js
 page.js
 	rendering selection
 	rendering focus

@@ -1,7 +1,6 @@
 export const trenodeVersion = "0.0";
 export const pageFormatVersion = 1;
 
-// when creating a new page, this will be the content of the page
 export const emptyPage = {
 	version: 1,
 	scroll: {
@@ -16,35 +15,13 @@ export const emptyPage = {
 	},
 	nodes: [
 		{
-			content: '# hello world',
-			closed: false,
-			nodes: [
-				{
-					content: '## hello world',
-					closed: false,
-					nodes: [],
-				},
-				{
-					content: 'hello world',
-					closed: false,
-					nodes: [],
-				},
-				{
-					content: '[[hello world]]',
-					closed: false,
-					nodes: [],
-				},
-			],
-		},
-		{
-			content: 'hello world',
-			closed: false,
-			nodes: [],
-		},
-		{
-			content: 'hello world',
+			content: '',
 			closed: false,
 			nodes: [],
 		},
 	],
 };
+
+export function getEmptyPage() {
+	return structuredClone(emptyPage);
+}
