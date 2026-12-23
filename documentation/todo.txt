@@ -1,4 +1,3 @@
-test memory.js
 page.js
 	rendering selection
 	rendering focus

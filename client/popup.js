@@ -35,7 +35,8 @@ export function popup(title = '', message = '', buttonText = 'close', onclick = 
 	if (!popupOpen) renderPopup();
 }
 
-export function error() {
+export function error(title = '', message = '', buttonText, onclick) {
 	popup(title, message, buttonText, onclick);
 	throw new Error(`error: ${title}\n\n${message}`);
+	// this will later add an option to download user data
 }

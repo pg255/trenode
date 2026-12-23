@@ -1,7 +1,8 @@
-import { getEmptyPage, emptyPage } from './constants.js';
+import { getEmptyPage, emptyPage, pageFormatVersion } from './constants.js';
 import { error } from './popup.js';
 
-function store(key, value) {
+
+function setItem(key, value) {
 	try {
 		localStorage.setItem(key, JSON.stringify(value));
 	} catch (err) {
@@ -9,23 +10,46 @@ function store(key, value) {
 	}
 }
 
-export let currentPage;
-export let currentPageId;
-export let pageStructure = {};
-
-function loadPageStructure() {
-	let raw = localStorage.getItem('trenode.pageStructure');
-	if (raw) {
-		try {
-			pageStructure = JSON.parse(raw);
-		} catch (err) {
-			error('Error while parsing pageStructure', `error: ${err.message}`);
-		}
+function getItem(key, defaultValue) {
+	try {
+		let raw = localStorage.getItem(key);
+		return raw ? JSON.parse(raw) : defaultValue;
+	} catch (err) {
+		error('Error while reading', `key: ${key}\nerror: ${err.message}`);
 	}
 }
-function savePageStructure() {
-	store('trenode.pageStructure', JSON.stringify(pageStructure));
+
+function removeItem(key) {
+	try {
+		localStorage.removeItem(key);
+	} catch (err) {
+		error('Error while removing', `key: ${key}\nerror: ${err.message}`);
+	}
 }
+
+function itemExists(key) {
+	try {
+		return localStorage.getItem(key) !== null;
+	} catch (err) {
+		error('Error while reading', `key: ${key}\nerror: ${err.message}`);
+	}
+}
+
+
+export let currentPage;
+export let currentPageId;
+let pageStructure;
+
+
+function loadPageStructure() {
+	pageStructure = getItem('trenode.pageStructure', {});
+	if (pageStructure === null || typeof pageStructure !== 'object') error('PageStructure is not a valid object', `page type: ${typeof page}\npage: ${page}`);
+}
+
+function savePageStructure() {
+	setItem('trenode.pageStructure', pageStructure);
+}
+
 
 function pageExists(pageId) {
 	let cur = pageStructure;
@@ -35,6 +59,7 @@ function pageExists(pageId) {
 	}
 	return true;
 }
+
 function childPagesOf(pageId) {
 	let cur = pageStructure;
 	for (const k of pageId.id) {
@@ -44,6 +69,7 @@ function childPagesOf(pageId) {
 	return cur;
 }
 
+
 function isCurrentPageEmpty() {
 	const { nodes } = currentPage;
 	return nodes.length === 1 &&
@@ -52,22 +78,23 @@ function isCurrentPageEmpty() {
 		Object.keys(childPagesOf(currentPageId)).length === 0;
 }
 
-let saveTimeout;
 
 export function loadPage(pageId) {
 	if (currentPageId) savePageNow();
 
-	const raw = localStorage.getItem(`trenode.${pageId.string}`);
-	let page;
-	try {
-		page = raw ? JSON.parse(raw) : getEmptyPage();
-	} catch (err) {
-		error('Error while parsing page', `pageId: ${pageId.string}\nerror: ${err.message}`);
-	}
+	const page = getItem(`trenode.page.${pageId.string}`, getEmptyPage());
+
+	if (page === null || typeof page !== 'object') error('Page is not a valid object', `page type: ${typeof page}\npage: ${page}`);
+	if (page?.version != pageFormatVersion) error('Invalid version', `trenode page version: ${pageFormatVersion}\nsaved page version: ${page.version}`);
+	if (!Array.isArray(page.nodes) || !page.nodes.length) error('Page does not have any nodes', `${JSON.stringiy(page, null, '    ')}`);
 
 	currentPageId = pageId;
 	currentPage = page;
 }
+
+let saveTimeout;
+
+addEventListener('pagehide', () => { if (saveTimeout) savePageNow(); });
 
 export function savePage() {
 	if (!saveTimeout) saveTimeout = setTimeout(savePageNow, 100);
@@ -78,7 +105,7 @@ function savePageNow() {
 	saveTimeout = undefined;
 
 	if (isCurrentPageEmpty()) {
-		localStorage.removeItem(`trenode.${currentPageId.string}`);
+		removeItem(`trenode.page.${currentPageId.string}`);
 
 		if (pageExists(currentPageId)) {
 			let parent = pageStructure;
@@ -95,14 +122,15 @@ function savePageNow() {
 		trailPath.push(k);
 		if (!Object.hasOwn(cur, k)) {
 			cur[k] = {};
-			const key = `trenode.${trailPath.join('/')}`;
-			if (localStorage.getItem(key) === null) store(key, emptyPage);
+			const key = `trenode.page.${trailPath.join('/')}`;
+			if (!itemExists(key)) setItem(key, emptyPage);
 		}
 		cur = cur[k];
 	}
 
-	store(`trenode.${currentPageId.string}`, JSON.stringify(currentPage));
+	setItem(`trenode.page.${currentPageId.string}`, currentPage);
 	savePageStructure();
 }
+
 
 loadPageStructure();
